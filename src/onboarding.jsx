@@ -131,8 +131,32 @@
             const removeFile = (idx) => setFiles(prev => prev.filter((_, i) => i !== idx));
 
             // Upload a single file to /api/onboarding/upload, return file_id
+            // Phone photos are often larger than the 3 MB upload limit. Shrink
+            // them here; Safari can also decode HEIC, so this converts it.
+            async function shrinkImage(file) {
+                const isHeic = /\.(heic|heif)$/i.test(file.name);
+                if (!/^image\//.test(file.type) && !isHeic) return file;
+                if (!isHeic && file.size < 1.5 * 1024 * 1024) return file;
+                try {
+                    const bitmap = await createImageBitmap(file);
+                    const scale = Math.min(1, 2200 / Math.max(bitmap.width, bitmap.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(bitmap.width * scale);
+                    canvas.height = Math.round(bitmap.height * scale);
+                    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                    const blob = await new Promise(done => canvas.toBlob(done, 'image/jpeg', 0.85));
+                    if (!blob) return file;
+                    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+                } catch (e) {
+                    return file; // undecodable here; the server explains why
+                }
+            }
+
             async function uploadFile(fileEntry) {
-                const file = fileEntry.file;
+                const file = await shrinkImage(fileEntry.file);
+                if (file.size > 3.2 * 1024 * 1024) {
+                    throw new Error(`${file.name} is over the 3 MB limit. Split it up, or paste the text.`);
+                }
                 const buf = await file.arrayBuffer();
                 // Convert to base64 without stack blowup
                 let binary = '';
@@ -198,13 +222,15 @@
                         body: JSON.stringify({ text: pastedText, file_ids: fileIds })
                     });
                     if (!resp.ok || !resp.body) {
-                        const errText = await resp.text().catch(() => '');
-                        throw new Error(errText || `Processing failed (${resp.status})`);
+                        const body = await resp.json().catch(() => null);
+                        throw new Error(body?.error || `Processing failed (${resp.status}). Please try again.`);
                     }
 
                     await readNdjson(resp, (ev) => {
                         if (ev.type === 'start') {
                             setStreamEvents(e => [...e, { ...ev, key: `start-${Date.now()}` }]);
+                        } else if (ev.type === 'unreadable_files') {
+                            setUploadError(`Couldn't read: ${ev.filenames.join(', ')}. Everything else is being processed.`);
                         } else if (ev.type === 'thinking_start') {
                             setStreamThinking(true);
                         } else if (ev.type === 'tool_call') {
@@ -372,15 +398,19 @@
                                             </svg>
                                             <div>
                                                 <p className="text-gray-300 text-sm font-medium">Or drop files here (optional)</p>
-                                                <p className="text-xs text-gray-500">Images, PDFs, spreadsheets, notes — we read them all.</p>
+                                                <p className="text-xs text-gray-500">Photos, PDFs, Excel (.xlsx), CSV and text files, up to 3 MB each.</p>
                                             </div>
                                         </div>
                                         <label className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-gray-300 cursor-pointer transition">
                                             Choose files
-                                            <input type="file" multiple onChange={(e) => { handleFiles(e.target.files); e.target.value = ''; }} className="hidden" />
+                                            <input type="file" multiple accept="image/*,.heic,.pdf,.xlsx,.csv,.txt,.md" onChange={(e) => { handleFiles(e.target.files); e.target.value = ''; }} className="hidden" />
                                         </label>
                                     </div>
                                 </div>
+
+                                {uploadError && (
+                                    <p role="alert" className="text-sm text-red-300 bg-red-900/20 border border-red-700/50 rounded-lg p-3">{uploadError}</p>
+                                )}
 
                                 {files.length > 0 && (
                                     <div className="flex flex-wrap gap-2">

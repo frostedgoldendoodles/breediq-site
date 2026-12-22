@@ -1,0 +1,12 @@
+# Not part of the public site. Without this Vercel serves them as files.
+/SETUP.md
+/CLAUDE.md
+/supabase
+/src
+/content
+/scripts
+/test
+/.claude
+/.github
+/build.mjs
+/tailwind.config.js

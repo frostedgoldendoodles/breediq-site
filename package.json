@@ -5,13 +5,15 @@
   "scripts": {
     "comment": "Named 'compile', NOT 'build', on purpose: Vercel auto-runs a 'build' script and then expects a public/ output dir, which flips this static site into build-deploy mode and fails. 'compile' is local-only; the committed *.bundle.js and styles.css are what Vercel serves.",
     "compile": "node build.mjs && tailwindcss -c tailwind.config.js -i src/input.css -o styles.css --minify",
-    "compile:watch": "node build.mjs --watch"
+    "compile:watch": "node build.mjs --watch",
+    "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.122.0",
     "@modelcontextprotocol/sdk": "^1.30.0",
     "@supabase/supabase-js": "^2.39.0",
-    "nodemailer": "^10.6.10"
+    "nodemailer": "^10.6.10",
+    "read-excel-file": "^9.3.31"
   },
   "devDependencies": {
     "esbuild": "^0.28.0",

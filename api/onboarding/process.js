@@ -5,6 +5,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { requireAuth, getServiceClient } from '../../lib/supabase.js';
 import { enforce, LIMITS } from '../../lib/rate-limit.js';
+import { fileToBlock } from '../../lib/onboarding/read-file.js';
 
 // Opus 5 — extraction accuracy IS this feature ("upload your mess"), so it
 // gets the flagship model at full effort. Thinking is adaptive by default on
@@ -146,45 +147,38 @@ Read the content carefully, then call tools to record each distinct dog, litter,
 
 Pretend you are reading the records over the breeder's shoulder. Be quick, careful, and professional. The breeder is trusting you with the raw mess of their program. Earn that trust by being accurate.`;
 
-async function fetchFileContents(supabase, userId, fileIds) {
-    if (!fileIds || fileIds.length === 0) return [];
+// Reads each file into a content block. A file that can't be read is
+// reported by name instead of being dropped silently.
+async function loadFiles(supabase, userId, fileIds) {
+    if (fileIds.length === 0) return { blocks: [], chars: 0, failed: [] };
     const { data: files, error } = await supabase
         .from('files')
-        .select('*')
+        .select('id, filename, storage_path')
         .in('id', fileIds)
         .eq('user_id', userId);
-    if (error || !files) return [];
+    if (error) throw error;
 
-    const contents = [];
-    for (const file of files) {
-        const { data: fileData, error: dlError } = await supabase.storage
-            .from('uploads')
-            .download(file.storage_path);
-        if (dlError) continue;
-
-        if (file.file_type === 'image') {
-            const buffer = Buffer.from(await fileData.arrayBuffer());
-            contents.push({
-                type: 'image',
+    const blocks = [];
+    const failed = [];
+    let chars = 0;
+    for (const file of files || []) {
+        try {
+            const { data, error: dlError } = await supabase.storage.from('uploads').download(file.storage_path);
+            if (dlError) throw dlError;
+            const read = await fileToBlock({
                 filename: file.filename,
-                media_type: file.mime_type || 'image/jpeg',
-                data: buffer.toString('base64')
+                buffer: Buffer.from(await data.arrayBuffer()),
+                maxTextChars: MAX_TEXT_FILE_CHARS
             });
-        } else {
-            try {
-                const text = await fileData.text();
-                contents.push({
-                    type: 'text',
-                    filename: file.filename,
-                    content: text.length > MAX_TEXT_FILE_CHARS ? text.slice(0, MAX_TEXT_FILE_CHARS) : text,
-                    truncated: text.length > MAX_TEXT_FILE_CHARS
-                });
-            } catch {
-                // skip unreadable binaries silently
-            }
+            blocks.push(read.block);
+            if (read.block.type !== 'text') blocks.push({ type: 'text', text: `[Above: ${file.filename}]` });
+            chars += read.chars;
+        } catch (err) {
+            console.error('Onboarding file unreadable:', file.id, err?.message);
+            failed.push(file.filename);
         }
     }
-    return contents;
+    return { blocks, chars, failed };
 }
 
 export default async function handler(req, res) {
@@ -218,11 +212,15 @@ export default async function handler(req, res) {
     const userId = auth.user.id;
 
     // Fetch file contents (if any)
-    let fileContents = [];
+    let loaded = { blocks: [], chars: 0, failed: [] };
     try {
-        fileContents = await fetchFileContents(supabase, userId, fileIds);
+        loaded = await loadFiles(supabase, userId, fileIds);
     } catch (err) {
         console.error('Failed to load files:', err);
+        return res.status(502).json({ error: 'Your files uploaded but couldn\'t be opened. Please try again.' });
+    }
+    if (!pastedText && fileIds.length > 0 && loaded.blocks.length === 0) {
+        return res.status(422).json({ error: `Couldn't read ${loaded.failed.join(', ') || 'those files'}. Try a PDF, photo, .xlsx or .csv, or paste the text.` });
     }
 
     // Mark files as processing
@@ -232,8 +230,7 @@ export default async function handler(req, res) {
 
     // Total size has to be checked before the stream opens — past
     // flushHeaders() a status code can no longer be sent.
-    const inputLength = pastedText.length
-        + fileContents.reduce((n, f) => n + (f.type === 'text' ? f.content.length : 0), 0);
+    const inputLength = pastedText.length + loaded.chars;
     if (inputLength > MAX_TOTAL_INPUT_CHARS) {
         return res.status(413).json({ error: 'Those files add up to more than one run can handle. Process them in smaller batches.' });
     }
@@ -243,20 +240,7 @@ export default async function handler(req, res) {
     if (pastedText) {
         userContent.push({ type: 'text', text: `The breeder pasted the following:\n\n${pastedText}` });
     }
-    for (const fc of fileContents) {
-        if (fc.type === 'image') {
-            userContent.push({
-                type: 'image',
-                source: { type: 'base64', media_type: fc.media_type, data: fc.data }
-            });
-            userContent.push({ type: 'text', text: `[Image file: ${fc.filename}]` });
-        } else {
-            userContent.push({
-                type: 'text',
-                text: `--- File: ${fc.filename} ---\n${fc.content}\n--- End of ${fc.filename} ---`
-            });
-        }
-    }
+    userContent.push(...loaded.blocks);
     if (userContent.length === 0) {
         userContent.push({ type: 'text', text: 'No input provided.' });
     }
@@ -281,6 +265,7 @@ export default async function handler(req, res) {
 
     try {
         emit({ type: 'start', model: MODEL, thinking: true });
+        if (loaded.failed.length > 0) emit({ type: 'unreadable_files', filenames: loaded.failed });
 
         // Build the request. Prompt caching on system + tools via top-level cache_control.
         const requestParams = {
