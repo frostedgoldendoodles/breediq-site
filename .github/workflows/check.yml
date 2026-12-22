@@ -1,0 +1,23 @@
+name: check
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Committed bundles and pages match their sources
+        run: npm run compile && git diff --exit-code
+      - name: No high or critical vulnerabilities in what we ship
+        run: npm audit --omit=dev --audit-level=high

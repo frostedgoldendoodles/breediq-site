@@ -137,4 +137,5 @@
             );
         }
 
-        ReactDOM.createRoot(document.getElementById('root')).render(<ContactPage />);
+        // The HTML already holds this page's prerendered markup (scripts/pages.mjs).
+        ReactDOM.hydrateRoot(document.getElementById('root'), <ContactPage />);

@@ -221,4 +221,5 @@
             );
         }
 
-        ReactDOM.createRoot(document.getElementById('root')).render(<TermsOfService />);
+        // The HTML already holds this page's prerendered markup (scripts/pages.mjs).
+        ReactDOM.hydrateRoot(document.getElementById('root'), <TermsOfService />);

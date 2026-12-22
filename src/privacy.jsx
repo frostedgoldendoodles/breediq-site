@@ -167,4 +167,5 @@
             );
         }
 
-        ReactDOM.createRoot(document.getElementById('root')).render(<PrivacyPolicy />);
+        // The HTML already holds this page's prerendered markup (scripts/pages.mjs).
+        ReactDOM.hydrateRoot(document.getElementById('root'), <PrivacyPolicy />);

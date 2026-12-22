@@ -4,7 +4,7 @@
  *  no computed `bg-${x}` fragments), so the content scanner captures them all.
  *  No safelist needed. */
 module.exports = {
-  content: ['./*.html', './src/**/*.jsx'],
+  content: ['./*.html', './learn/*.html', './src/**/*.jsx'],
   theme: { extend: {} },
   plugins: [],
 }

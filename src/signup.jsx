@@ -7,10 +7,12 @@
         function SignupPage() {
             const [name, setName] = useState('');
             // Prefilled when the visitor typed their address into the landing
-            // page's closing CTA (index.jsx sends /signup?email=…).
+            // page's closing CTA (index.jsx stores it for this tab only).
             const [email, setEmail] = useState(() => {
                 try {
-                    return new URLSearchParams(window.location.search).get('email') || '';
+                    const saved = sessionStorage.getItem('signup_email') || '';
+                    sessionStorage.removeItem('signup_email');
+                    return saved;
                 } catch (e) {
                     return '';
                 }
@@ -42,6 +44,7 @@
                     });
                     const data = await resp.json();
                     if (!resp.ok) throw new Error(data.error || 'Signup failed');
+                    if (typeof window.gtag === 'function') window.gtag('event', 'sign_up', { method: 'email', transport_type: 'beacon' });
                     // Redirect to onboarding
                     window.location.href = '/onboarding';
                 } catch (err) {

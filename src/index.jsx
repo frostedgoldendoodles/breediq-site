@@ -9,7 +9,7 @@
             const [active, setActive] = useState(0);
             const [fading, setFading] = useState(false);
             const timerRef = useRef(null);
-            const screens = ['Overview', 'Calendar', 'Litters', 'Co-Breeders'];
+            const screens = ['Overview', 'Calendar', 'Litters', 'Guardians'];
 
             const prefersReducedMotion = typeof window !== 'undefined'
                 && typeof window.matchMedia === 'function'
@@ -154,7 +154,7 @@
                             </div>
                         </div>
                         <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'6px'}}>
-                            {[{v:'TBD',l:'Puppies',c:'#c084fc'},{v:'8',l:'Waitlist',c:'#3b82f6'},{v:'$0',l:'Deposits',c:'#10b981'}].map((s,i)=>(
+                            {[{v:'TBD',l:'Puppies',c:'#c084fc'},{v:'5',l:'Milestones',c:'#3b82f6'},{v:'61',l:'Day due',c:'#10b981'}].map((s,i)=>(
                                 <div key={i} style={{background:'#1e293b',border:'1px solid #334155',borderRadius:'8px',padding:'8px',textAlign:'center'}}>
                                     <div style={{fontSize:'14px',fontWeight:800,color:s.c,lineHeight:1,marginBottom:'2px'}}>{s.v}</div>
                                     <div style={{fontSize:'8px',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'0.3px'}}>{s.l}</div>
@@ -189,9 +189,9 @@
                     <div style={{background:'#1e293b',border:'1px solid rgba(37,99,235,0.3)',borderRadius:'10px',padding:'10px',marginTop:'6px'}}>
                         <div style={{display:'flex',alignItems:'center',gap:'6px',marginBottom:'6px'}}>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                            <span style={{fontSize:'10px',fontWeight:600,color:'#93c5fd'}}>Shared Access</span>
+                            <span style={{fontSize:'10px',fontWeight:600,color:'#93c5fd'}}>Placement History</span>
                         </div>
-                        <div style={{fontSize:'9px',color:'#94a3b8',lineHeight:1.4}}>Guardians see their dog's profile, heat logs, and vet reminders. You control all breeding decisions.</div>
+                        <div style={{fontSize:'9px',color:'#94a3b8',lineHeight:1.4}}>See which family holds each dog, how to reach them, and when you last checked in.</div>
                     </div>
                 </div>
             );
@@ -397,7 +397,7 @@
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <svg className="w-5 h-5 text-emerald-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                        <span className="text-sm text-slate-300">Set up in under 3 minutes</span>
+                                        <span className="text-sm text-slate-300">Paste or upload to set up</span>
                                     </div>
                                 </div>
                             </div>
@@ -417,7 +417,7 @@
                     <section className="bg-slate-900/50 border-y border-slate-800 py-12">
                         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                             <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 mb-8">
-                                Built and trusted by real breeders
+                                Built by a working breeder
                             </p>
                             <div className="grid sm:grid-cols-2 gap-4">
                                 <div className="flex items-center gap-4 bg-slate-900 border border-slate-800 rounded-xl p-5">
@@ -430,7 +430,7 @@
                                     />
                                     <div>
                                         <p className="font-semibold text-slate-100">Frosted Goldendoodles</p>
-                                        <p className="text-sm text-slate-400">Runs its whole program on BreedIQ</p>
+                                        <p className="text-sm text-slate-400">Built by the breeders behind this kennel</p>
                                     </div>
                                 </div>
                                 <a
@@ -454,7 +454,7 @@
                         <div className="text-center mb-16">
                             <h2 className="text-4xl lg:text-5xl font-bold mb-6">Upload your mess. We'll organize it.</h2>
                             <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-                                Other platforms make you enter every dog one by one. BreedIQ's AI reads your notes, spreadsheets, and screenshots &mdash; and builds your program in minutes.
+                                Skip typing in every dog one by one. BreedIQ's AI reads your notes, spreadsheets, and screenshots &mdash; and builds your program in minutes.
                             </p>
                         </div>
 
@@ -462,7 +462,7 @@
                         <div className="grid md:grid-cols-4 gap-6 mb-12">
                             {[
                                 { icon: 'notes', title: 'Apple Notes', desc: 'Paste your notes and we extract the data' },
-                                { icon: 'spreadsheet', title: 'Spreadsheets', desc: 'CSV, Excel, Google Sheets &mdash; we handle them all' },
+                                { icon: 'spreadsheet', title: 'Spreadsheets', desc: 'Excel (.xlsx) or CSV. Export Google Sheets as either' },
                                 { icon: 'camera', title: 'Screenshots', desc: 'Photos of pedigrees and records' },
                                 { icon: 'file', title: 'PDFs', desc: 'Scanned documents and pedigree charts' }
                             ].map((item, idx) => (
@@ -481,7 +481,7 @@
 
                         {/* Stat Callout */}
                         <div className="bg-gradient-to-r from-blue-600/20 to-emerald-500/20 border border-emerald-500/30 rounded-lg p-8 text-center">
-                            <p className="text-2xl font-bold flex items-center justify-center gap-2"><svg className="w-7 h-7 text-yellow-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="0.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Average onboarding time: under 3 minutes</p>
+                            <p className="text-2xl font-bold flex items-center justify-center gap-2"><svg className="w-7 h-7 text-yellow-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="0.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> You review every record before anything is saved</p>
                         </div>
                     </section>
 
@@ -492,14 +492,14 @@
 
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                             {[
-                                { id: 'ai', title: 'AI Onboarding', desc: 'Upload your records in any format. Our AI extracts and organizes everything automatically.', color: '#3b82f6' },
-                                { id: 'heat', title: 'Heat Cycle Intelligence', desc: 'Predictive heat tracking that learns each dog\'s unique cycle patterns over time.', color: '#ef4444' },
-                                { id: 'calendar', title: 'Calendar Sync', desc: 'Due dates, heat windows, vet checkpoints, and go-home dates auto-sync to Google Calendar.', color: '#eab308' },
-                                { id: 'guardian', title: 'Guardian Management', desc: 'Track guardian families, check-in reminders, and cycle reports in one place.', color: '#10b981' },
+                                { id: 'ai', title: 'AI Onboarding', desc: 'Upload photos, PDFs, spreadsheets, or pasted notes. AI pulls out the dogs, litters, and guardians for you to review.', color: '#3b82f6' },
+                                { id: 'heat', title: 'Heat Cycle Intelligence', desc: 'Projects each dam\'s next heat from her own last heat date and cycle length.', color: '#ef4444' },
+                                { id: 'calendar', title: 'Calendar Sync', desc: 'Subscribe once and due dates, heat windows, vet checkpoints, and go-home dates show up in Google, Apple, or Outlook calendar.', color: '#eab308' },
+                                { id: 'guardian', title: 'Guardian Management', desc: 'Keep guardian families, the dogs they hold, contact details, and check-in schedules in one place.', color: '#10b981' },
                                 { id: 'litter', title: 'Litter Pipeline', desc: 'Visual gestation progress, puppy counts, and go-home date tracking for every litter.', color: '#a855f7' },
-                                { id: 'embark', title: 'Embark Integration', desc: 'Pull genetic data directly from Embark profiles for health and pairing analysis.', color: '#06b6d4' },
-                                { id: 'analytics', title: 'Smart Analytics', desc: 'Program-wide insights on litter sizes, cycle patterns, and breeding success rates.', color: '#f97316' },
-                                { id: 'security', title: 'Security & Privacy', desc: 'Your breeding data is encrypted and private. Only you control who sees what.', color: '#94a3b8' }
+                                { id: 'embark', title: 'Embark Records', desc: 'Keep each dog\'s Embark ID, profile link, COI, and genetic test results on their page.', color: '#06b6d4' },
+                                { id: 'analytics', title: 'Ask BreedIQ', desc: 'Ask in plain English who is due, who is overdue for the vet, or tell it a litter was born and it updates the record.', color: '#f97316' },
+                                { id: 'security', title: 'Security & Privacy', desc: 'Your records are encrypted in transit and at rest, and private to your account.', color: '#94a3b8' }
                             ].map((feature, idx) => (
                                 <div key={idx} className="feature-card bg-slate-900 border border-slate-800 rounded-lg p-6">
                                     <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style={{background: feature.color + '20'}}>
@@ -526,7 +526,7 @@
 
                         <div className="grid md:grid-cols-3 gap-12">
                             {[
-                                { num: '1', title: 'Upload Your Records', desc: 'Start with what you have &mdash; notes, spreadsheets, screenshots, PDFs. Anything goes.', id: 'upload' },
+                                { num: '1', title: 'Upload Your Records', desc: 'Start with what you have: notes, spreadsheets, screenshots, or PDFs.', id: 'upload' },
                                 { num: '2', title: 'AI Organizes Everything', desc: 'Our AI reads, understands, and organizes your data into a complete breeding program.', id: 'organize' },
                                 { num: '3', title: 'Manage & Grow', desc: 'Use real dashboards, automated tracking, and insights to breed smarter from day one.', id: 'grow' }
                             ].map((step, idx) => (
@@ -547,16 +547,11 @@
                     {/* Testimonial */}
                     <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
                         <div className="bg-slate-900 border border-slate-800 rounded-lg p-12 text-center">
-                            <div className="flex justify-center gap-1 mb-6">
-                                {[...Array(5)].map((_, i) => (
-                                    <svg key={i} className="w-6 h-6 text-yellow-500" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                ))}
-                            </div>
                             <blockquote className="text-2xl font-light mb-8 italic text-slate-100">
                                 "I had years of breeding records scattered across Apple Notes, spreadsheets, and text threads. BreedIQ organized everything in minutes and now I can actually see my whole program at a glance."
                             </blockquote>
                             <p className="font-semibold text-lg">Spencer L.</p>
-                            <p className="text-slate-400">Frosted Goldendoodles, Utah</p>
+                            <p className="text-slate-400">Founder of BreedIQ and owner of Frosted Goldendoodles, Utah</p>
                         </div>
                     </section>
 
@@ -564,7 +559,7 @@
                     <section id="pricing" className="bg-slate-900/30 border-y border-slate-800/60 py-20">
                       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <h2 className="text-4xl lg:text-5xl font-bold text-center mb-4">Simple, transparent pricing</h2>
-                        <p className="text-center text-slate-400 mb-12">Choose the plan that's right for your breeding program</p>
+                        <p className="text-center text-slate-400 mb-12">Every account is free today. These are the planned prices, and nobody is charged until paid plans open.</p>
 
                         {/* Billing Toggle */}
                         <div className="flex justify-center items-center gap-4 mb-16">
@@ -609,12 +604,12 @@
                                         'Unlimited dogs',
                                         'AI onboarding',
                                         'Guardian family management',
-                                        'Google Calendar sync',
-                                        'Embark integration',
+                                        'Calendar sync',
+                                        'Embark records',
                                         'Litter pipeline tracking',
                                         'Priority email support'
                                     ],
-                                    cta: 'Start 14-Day Free Trial'
+                                    cta: 'Start Free'
                                 },
                                 {
                                     name: 'Kennel',
@@ -623,13 +618,13 @@
                                     popular: false,
                                     features: [
                                         'Everything in Pro',
-                                        'AI pairing advisor',
-                                        'Buyer communications',
-                                        'CRM & waitlist management',
-                                        'Financial tracking',
-                                        'Priority phone support'
+                                        'AI pairing advisor (planned)',
+                                        'Buyer communications (planned)',
+                                        'CRM & waitlist management (planned)',
+                                        'Financial tracking (planned)',
+                                        'Priority phone support (planned)'
                                     ],
-                                    cta: 'Start 14-Day Free Trial'
+                                    cta: 'Start Free'
                                 }
                             ].map((plan, idx) => (
                                 <div key={idx} className={`pricing-card bg-slate-900 rounded-lg p-8 border ${plan.popular ? 'popular border-2' : 'border-slate-800'} relative`}>
@@ -665,7 +660,7 @@
                             ))}
                         </div>
 
-                        <p className="text-center text-slate-400 mt-12">No credit card required for free trial. Cancel anytime.</p>
+                        <p className="text-center text-slate-400 mt-12">No credit card needed. Features marked “planned” are not built yet.</p>
                       </div>
                     </section>
 
@@ -678,27 +673,27 @@
                                 {
                                     id: 'q1',
                                     question: 'What types of files can I upload?',
-                                    answer: 'You can upload notes, spreadsheets, screenshots, PDFs, text files &mdash; anything with breeding data. Our AI will read and organize it.'
+                                    answer: 'Photos and screenshots, PDFs, Excel (.xlsx), CSV, and text files, up to 3 MB each. You can also paste notes straight in.'
                                 },
                                 {
                                     id: 'q2',
                                     question: 'How does the AI onboarding work?',
-                                    answer: 'Upload your records in any format. Our AI extracts dog profiles, breeding history, and health data. You review and confirm everything before it\'s saved.'
+                                    answer: 'Upload or paste your records. Our AI extracts dog profiles, breeding history, and health data. You review and confirm everything before it\'s saved.'
                                 },
                                 {
                                     id: 'q3',
                                     question: 'Can I manage guardian homes?',
-                                    answer: 'Yes, BreedIQ tracks guardian families, their dogs, check-in reminders, and cycle reports all in one place. It\'s built for multi-location programs.'
+                                    answer: 'Yes. BreedIQ keeps each guardian family, the dogs they hold, contact details, and how often you check in, linked to the dog\'s own record.'
                                 },
                                 {
                                     id: 'q4',
                                     question: 'Is my data secure?',
-                                    answer: 'Yes, your breeding data is encrypted at rest and in transit. You control who has access to your program &mdash; whether that\'s just you or your entire team.'
+                                    answer: 'Yes. Your records are encrypted at rest and in transit, and other breeders cannot see them.'
                                 },
                                 {
                                     id: 'q5',
                                     question: 'Can I cancel anytime?',
-                                    answer: 'Yes. Cancel anytime without penalty. Your free tier is always free, and paid plans have no lock-in contracts.'
+                                    answer: 'There is nothing to cancel right now: paid plans are not open yet and every account is free. When they open, there will be no lock-in contracts.'
                                 },
                                 {
                                     id: 'q6',
@@ -717,8 +712,9 @@
                                         <span>{faq.question}</span>
                                         <svg aria-hidden="true" className={`w-5 h-5 text-slate-400 transition-transform ${expandedFAQ === faq.id ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                                     </button>
-                                    {expandedFAQ === faq.id && (
+                                    {(
                                         <div
+                                            hidden={expandedFAQ !== faq.id}
                                             id={`faq-panel-${faq.id}`}
                                             role="region"
                                             aria-labelledby={`faq-trigger-${faq.id}`}
@@ -740,9 +736,9 @@
                                 onSubmit={(e) => {
                                     e.preventDefault();
                                     const email = ctaEmail.trim();
-                                    window.location.href = email
-                                        ? `/signup?email=${encodeURIComponent(email)}`
-                                        : '/signup';
+                                    // Not in the URL: analytics records URLs.
+                                    try { if (email) sessionStorage.setItem('signup_email', email); } catch (err) { /* private mode */ }
+                                    window.location.href = '/signup';
                                 }}
                                 className="flex flex-col sm:flex-row gap-4 items-center justify-center"
                             >
@@ -763,7 +759,7 @@
                                     Get Started Free
                                 </button>
                             </form>
-                            <p className="text-white/80 mt-6 text-sm">No credit card required. Takes under 3 minutes to set up.</p>
+                            <p className="text-white/80 mt-6 text-sm">Free while we are getting started. No credit card.</p>
                         </div>
                     </section>
 
@@ -786,6 +782,8 @@
                                         <li><a href="#features" className="hover:text-white transition">Features</a></li>
                                         <li><a href="#pricing" className="hover:text-white transition">Pricing</a></li>
                                         <li><a href="#faq" className="hover:text-white transition">FAQ</a></li>
+                                        <li><a href="/learn/dog-due-date-calculator" className="hover:text-white transition">Due date calculator</a></li>
+                                        <li><a href="/learn" className="hover:text-white transition">Breeder guides</a></li>
                                     </ul>
                                 </div>
                                 <div>
@@ -798,7 +796,7 @@
                                 </div>
                                 <div>
                                     <h3 className="font-semibold mb-4">Connect</h3>
-                                    <p className="text-slate-400 text-sm">Social channels coming soon.</p>
+                                    <p className="text-slate-400 text-sm">Questions or ideas? We read every message.</p>
                                     <a href="/contact" className="text-emerald-400 hover:text-emerald-300 transition text-sm mt-2 inline-block">Contact us</a>
                                 </div>
                             </div>
@@ -812,4 +810,5 @@
             );
         }
 
-        ReactDOM.createRoot(document.getElementById('root')).render(<BreedIQLanding />);
+        // The HTML already holds this page's prerendered markup (scripts/pages.mjs).
+        ReactDOM.hydrateRoot(document.getElementById('root'), <BreedIQLanding />);

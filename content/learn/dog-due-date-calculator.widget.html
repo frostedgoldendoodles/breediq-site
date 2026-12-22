@@ -1,0 +1,10 @@
+<form id="due" class="bg-slate-900 border border-slate-800 rounded-lg p-6 my-8 space-y-4">
+<fieldset><legend class="font-semibold text-slate-100 mb-2">Which date do you have?</legend>
+<label class="flex items-center gap-2 py-1"><input type="radio" name="kind" value="breeding" checked> First breeding date</label>
+<label class="flex items-center gap-2 py-1"><input type="radio" name="kind" value="ovulation"> Ovulation date (from progesterone testing)</label></fieldset>
+<label class="block"><span class="block font-semibold text-slate-100 mb-2">Date</span>
+<input type="date" name="date" required class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white"></label>
+<button type="submit" class="gradient-button text-white font-semibold px-6 py-3 rounded-lg">Show due date</button>
+<div id="due-out" role="status"></div>
+</form>
+<noscript><p>The calculator needs JavaScript. By hand: count 63 days from the date you have.</p></noscript>

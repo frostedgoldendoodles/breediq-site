@@ -2472,7 +2472,7 @@
                     {/* ────────── Notifications ────────── */}
                     <SettingsSection
                         title="Notifications"
-                        description="Email alerts we send you. You can toggle any of these off."
+                        description="Email alerts are not sending yet. Your choices are saved for when they start. For reminders today, subscribe to your calendar feed."
                     >
                         {NOTIF_ITEMS.map(item => (
                             <div key={item.key} className="flex items-start justify-between gap-4 py-2 border-b border-slate-800 last:border-b-0">
