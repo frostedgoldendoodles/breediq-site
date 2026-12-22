@@ -1,0 +1,14 @@
+<form id="heat" class="bg-slate-900 border border-slate-800 rounded-lg p-6 my-8 space-y-4">
+<fieldset><legend class="font-semibold text-slate-100">First day of each heat you have on record</legend>
+<p class="text-sm text-slate-400">Any order. One date works, but three or more give a much better answer.</p>
+<div id="heat-rows" class="space-y-3">
+<div class="flex flex-wrap items-center gap-3"><input type="date" name="date" aria-label="First day of heat 1" required class="flex-1 px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white"><label class="flex items-center gap-2 py-1"><input type="checkbox" name="litter"> Led to a litter</label></div>
+<div class="flex flex-wrap items-center gap-3"><input type="date" name="date" aria-label="First day of heat 2" class="flex-1 px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white"><label class="flex items-center gap-2 py-1"><input type="checkbox" name="litter"> Led to a litter</label></div>
+<div class="flex flex-wrap items-center gap-3"><input type="date" name="date" aria-label="First day of heat 3" class="flex-1 px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white"><label class="flex items-center gap-2 py-1"><input type="checkbox" name="litter"> Led to a litter</label></div>
+</div></fieldset>
+<div class="flex flex-wrap items-center gap-3"><button type="submit" class="gradient-button text-white font-semibold px-6 py-3 rounded-lg">Show next heat</button>
+<button type="button" id="heat-add" class="border border-slate-700 text-slate-200 font-semibold px-6 py-3 rounded-lg">Add another heat</button></div>
+<div id="heat-out" role="status"></div>
+<p class="text-sm text-slate-400">The dates you enter stay on this page. They are not saved or sent to us, so keep your own copy.</p>
+</form>
+<noscript><p>The calculator needs JavaScript. By hand: count the days between each pair of heats. Add the shortest gap and the longest gap to the first day of her last heat. That is your window.</p></noscript>

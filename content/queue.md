@@ -2,17 +2,17 @@
 
 Top item is next. Move finished items to Done.
 
-1. Heat cycle tracker and next-heat estimator (free tool). Research is done, see below.
-2. Whelping supplies checklist, printable
-3. What to look for in a guardian home family: interview questions
-4. How to move years of breeding notes into one system
-5. Puppy go-home day checklist
+1. Whelping supplies checklist, printable
+2. What to look for in a guardian home family: interview questions
+3. How to move years of breeding notes into one system
+4. Puppy go-home day checklist
 
 ## Done
+- Next heat calculator (written, waiting for approval)
 - Dog due date calculator
 - Guardian home records checklist
 
-## Research: when will her next heat start? (2026-12-21, for item 1)
+## Research: when will her next heat start? (2026-12-21, used in the next heat calculator)
 
 **Short answer:** Most often 6 to 7 months after the last one, but 5 to 12 months is reported. Her own past dates are a better guide than any average. Give a window, not a day.
 
