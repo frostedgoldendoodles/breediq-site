@@ -36,7 +36,8 @@ export default async function handler(req, res) {
             const { data: dogs } = await supabase
                 .from('dogs')
                 .select('id, name, call_name, status, sex, color, photo_url, heat_status, date_of_birth, weight_lbs')
-                .eq('guardian_id', id);
+                .eq('guardian_id', id)
+                .in('user_id', programUserIds);
 
             await attachSignedPhotoUrls(supabase, dogs || []);
 

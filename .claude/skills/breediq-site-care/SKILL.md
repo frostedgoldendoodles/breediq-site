@@ -38,6 +38,7 @@ Merge to `main`, change the live database, change prices or legal pages, delete 
 
 ## Backlog
 Tick items off in the same change that finishes them.
+- [ ] Finish the account-separation review at the database level (needs an owner-approved migration).
 - [ ] Reminder emails: Settings offers five kinds, none are sent. Build whelping and heat reminders first, with an unsubscribe link.
 - [ ] Let each breeder set gestation length (now fixed at 61 days).
 - [ ] Try the assistant and onboarding against the real AI service and compare models on accuracy, speed and cost.

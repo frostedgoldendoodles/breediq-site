@@ -2,7 +2,7 @@
 // GET: Get dog by ID
 // PUT: Update dog
 // DELETE: Soft-delete dog (set status to 'deceased' or hard delete)
-import { requireAuth, getServiceClient, getProgramUserIds, attachSignedPhotoUrl } from '../../lib/supabase.js';
+import { requireAuth, getServiceClient, getProgramUserIds, attachSignedPhotoUrl, extractDogPhotoPath, ownsRecord, canUsePhotoUrl } from '../../lib/supabase.js';
 
 export default async function handler(req, res) {
     const auth = await requireAuth(req, res);
@@ -57,7 +57,7 @@ export default async function handler(req, res) {
             // only their own dogs (their programUserIds is just [theirOwnId]).
             const { data: existing } = await supabase
                 .from('dogs')
-                .select('id')
+                .select('id, guardian_id, photo_url')
                 .eq('id', id)
                 .in('user_id', programUserIds)
                 .maybeSingle();
@@ -84,6 +84,19 @@ export default async function handler(req, res) {
 
             if (Object.keys(updates).length === 0) {
                 return res.status(400).json({ error: 'No valid fields to update' });
+            }
+
+            // New links must belong to the caller's program. Values already on
+            // the row are left alone so re-saving a form never fails.
+            if (updates.guardian_id && updates.guardian_id !== existing.guardian_id
+                && !(await ownsRecord(supabase, 'guardians', updates.guardian_id, programUserIds))) {
+                return res.status(400).json({ error: 'Guardian not found' });
+            }
+            const samePhoto = typeof updates.photo_url === 'string' && (updates.photo_url === existing.photo_url
+                || (extractDogPhotoPath(updates.photo_url) !== null
+                    && extractDogPhotoPath(updates.photo_url) === extractDogPhotoPath(existing.photo_url)));
+            if (!samePhoto && !canUsePhotoUrl(updates.photo_url, programUserIds)) {
+                return res.status(400).json({ error: 'Invalid photo URL' });
             }
 
             updates.updated_at = new Date().toISOString();

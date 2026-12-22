@@ -2,7 +2,7 @@
 // GET: Get litter with full details
 // PUT: Update litter (status changes, add puppy count, etc.)
 // DELETE: Archive litter
-import { requireAuth, getServiceClient, getProgramUserIds, attachSignedPhotoUrls } from '../../lib/supabase.js';
+import { requireAuth, getServiceClient, getProgramUserIds, attachSignedPhotoUrls, ownsRecord } from '../../lib/supabase.js';
 import { computeDueDate, gestationProgress } from '../../lib/gestation.js';
 
 export default async function handler(req, res) {
@@ -57,7 +57,7 @@ export default async function handler(req, res) {
         try {
             const { data: existing } = await supabase
                 .from('litters')
-                .select('id, dam_id, status')
+                .select('id, dam_id, sire_id, status')
                 .eq('id', id)
                 .in('user_id', programUserIds)
                 .maybeSingle();
@@ -82,6 +82,14 @@ export default async function handler(req, res) {
 
             if (Object.keys(updates).length === 0) {
                 return res.status(400).json({ error: 'No valid fields to update' });
+            }
+
+            // New parents must belong to the caller's program; unchanged ones pass.
+            for (const field of ['dam_id', 'sire_id']) {
+                if (updates[field] && updates[field] !== existing[field]
+                    && !(await ownsRecord(supabase, 'dogs', updates[field], programUserIds))) {
+                    return res.status(400).json({ error: 'Dam or sire not found' });
+                }
             }
 
             updates.updated_at = new Date().toISOString();

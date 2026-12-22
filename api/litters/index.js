@@ -1,7 +1,7 @@
 // BreedIQ Litters CRUD API
 // GET: List litters with dam/sire details
 // POST: Create a new litter
-import { requireAuth, getServiceClient, attachSignedPhotoUrls } from '../../lib/supabase.js';
+import { requireAuth, getServiceClient, attachSignedPhotoUrls, getProgramUserIds, ownsRecord } from '../../lib/supabase.js';
 import { GESTATION_DAYS, computeDueDate, gestationProgress } from '../../lib/gestation.js';
 
 export default async function handler(req, res) {
@@ -99,6 +99,14 @@ export default async function handler(req, res) {
                 ultrasound_date, xray_date, go_home_date,
                 price_per_puppy, notes
             } = req.body;
+
+            // Parents must belong to the caller's program.
+            const programUserIds = await getProgramUserIds(supabase, userId);
+            for (const parentId of [dam_id, sire_id]) {
+                if (parentId && !(await ownsRecord(supabase, 'dogs', parentId, programUserIds))) {
+                    return res.status(400).json({ error: 'Dam or sire not found' });
+                }
+            }
 
             // Auto-calculate due date if breed_date given (GESTATION_DAYS)
             let computedDueDate = due_date;

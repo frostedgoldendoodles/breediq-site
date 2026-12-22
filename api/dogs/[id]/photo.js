@@ -7,7 +7,8 @@ import {
     requireAuth,
     getServiceClient,
     extractDogPhotoPath,
-    attachSignedPhotoUrl
+    attachSignedPhotoUrl,
+    canUsePhotoUrl
 } from '../../../lib/supabase.js';
 
 export const config = {
@@ -79,7 +80,7 @@ export default async function handler(req, res) {
 
             // Best-effort cleanup of the previous photo (ignore failures).
             const oldPath = extractDogPhotoPath(dog.photo_url);
-            if (oldPath && !/^https?:/i.test(dog.photo_url)) {
+            if (oldPath && !/^https?:/i.test(dog.photo_url) && canUsePhotoUrl(oldPath, [userId])) {
                 await supabase.storage.from(BUCKET).remove([oldPath]).catch(() => {});
             }
 
@@ -109,7 +110,7 @@ export default async function handler(req, res) {
     if (req.method === 'DELETE') {
         try {
             const path = extractDogPhotoPath(dog.photo_url);
-            if (path && !/^https?:/i.test(dog.photo_url)) {
+            if (path && !/^https?:/i.test(dog.photo_url) && canUsePhotoUrl(path, [userId])) {
                 await supabase.storage.from(BUCKET).remove([path]).catch(() => {});
             }
             const { error: updateErr } = await supabase

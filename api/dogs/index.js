@@ -1,7 +1,7 @@
 // BreedIQ Dogs CRUD API
 // GET: List all dogs for current user (with optional filters)
 // POST: Create a new dog
-import { requireAuth, getServiceClient, attachSignedPhotoUrls, attachSignedPhotoUrl, sanitizeFilterValue } from '../../lib/supabase.js';
+import { requireAuth, getServiceClient, attachSignedPhotoUrls, attachSignedPhotoUrl, sanitizeFilterValue, getProgramUserIds, ownsRecord, canUsePhotoUrl } from '../../lib/supabase.js';
 
 export default async function handler(req, res) {
     const auth = await requireAuth(req, res);
@@ -86,6 +86,15 @@ export default async function handler(req, res) {
 
             if (!name) {
                 return res.status(400).json({ error: 'Dog name is required' });
+            }
+
+            // Linked records must belong to the caller's program.
+            const programUserIds = await getProgramUserIds(supabase, userId);
+            if (guardian_id && !(await ownsRecord(supabase, 'guardians', guardian_id, programUserIds))) {
+                return res.status(400).json({ error: 'Guardian not found' });
+            }
+            if (!canUsePhotoUrl(photo_url, programUserIds)) {
+                return res.status(400).json({ error: 'Invalid photo URL' });
             }
 
             const { data: dog, error } = await supabase
