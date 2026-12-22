@@ -6,6 +6,8 @@ description: Daily marketing work for BreedIQ. Produces one finished, useful pie
 
 One run makes **one** finished piece. Read `CLAUDE.md` first.
 
+Scheduled runs are unattended: nobody is there to answer a permission prompt. Use only the repository, `gh api`, and reading public sources (web and PubMed). Do not call connectors that hold business or customer data, or that can post, send or spend.
+
 **Who it is for:** small dog breeders, especially those with dogs in guardian homes, who keep records in notes, texts and spreadsheets.
 **What we say:** turn that mess into organized records in one sitting, and always know who is due, who is in heat, and where every dog lives.
 **What we want:** a breeder uses a free tool or guide, then creates a free account and adds their first dogs.
