@@ -6,6 +6,8 @@ description: Regular care of the BreedIQ website. Checks health and security, th
 
 One run: check, fix or improve **one** thing, verify it, report. Read `CLAUDE.md` first.
 
+Scheduled runs are unattended: nobody is there to answer a question or a permission prompt. Finishing the work and pushing it to `claude/breediq-site-care` is the job; only publishing needs the owner's yes. Work only with the repository, `gh api` and the public site. Do not call connectors (Supabase, Vercel, Stripe, email). If a job needs the live database, write down the exact question for the owner and pick a different job.
+
 ## 1. What is already waiting
 `git fetch origin`, then list branches not merged to `main`. If three or more finished changes are waiting for the owner, do not add another: run step 2, then report what is waiting.
 
