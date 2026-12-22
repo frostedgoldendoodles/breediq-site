@@ -26,3 +26,6 @@ REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authentic
 REVOKE EXECUTE ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated;
 ALTER FUNCTION public.handle_new_user() SET search_path = '';
 ALTER FUNCTION public.update_updated_at() SET search_path = '';
+
+-- Signup fires this trigger as supabase_auth_admin; make the grant explicit.
+GRANT EXECUTE ON FUNCTION public.handle_new_user() TO supabase_auth_admin;
