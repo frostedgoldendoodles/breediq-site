@@ -51,8 +51,7 @@ export default async function handler(req, res) {
                 plan: profile?.plan || 'starter',
                 kennel_name: profile?.kennel_name || '',
                 onboarding_completed: profile?.onboarding_completed || false
-            },
-            access_token: session.access_token
+            }
         });
     } catch (err) {
         console.error('Login error:', err);

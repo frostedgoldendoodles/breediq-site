@@ -44,6 +44,6 @@ Tick items off in the same change that finishes them.
 - [ ] Try the assistant and onboarding against the real AI service and compare models on accuracy, speed and cost.
 - [ ] Turn on a Content-Security-Policy, starting in report-only mode.
 - [ ] Move rate limits to shared storage; they are per-server today.
-- [ ] Stop returning the access token in the login and signup responses.
+- [x] Stop returning the access token in the login and signup responses.
 - [ ] Data export for account owners.
 - [ ] Split `src/dashboard.jsx` into smaller files.

@@ -99,8 +99,7 @@ export default async function handler(req, res) {
                 email,
                 name: name || '',
                 plan: 'starter'
-            },
-            access_token: accessToken
+            }
         });
     } catch (err) {
         console.error('Signup error:', err);
