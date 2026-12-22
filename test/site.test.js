@@ -46,3 +46,10 @@ test('vercel.json lists specific functions before the catch-all', () => {
     const keys = Object.keys(JSON.parse(read('vercel.json')).functions);
     assert.equal(keys.indexOf('api/**/*.js'), keys.length - 1);
 });
+
+test('agent playbooks are committed, not ignored', async () => {
+    const { execFileSync } = await import('node:child_process');
+    const files = execFileSync('git', ['ls-files', '.claude/skills'], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
+    assert.match(files, /breediq-site-care\/SKILL\.md/);
+    assert.match(files, /breediq-marketing\/SKILL\.md/);
+});
