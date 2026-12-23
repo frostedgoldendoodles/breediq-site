@@ -8,7 +8,8 @@ Top item is next. Move finished items to Done.
 4. Puppy go-home day checklist
 
 ## Done
-- Next heat calculator (written, waiting for approval)
+- Three social posts from the next heat calculator, `content/social/2026-12-23-next-heat-calculator.md` (written, waiting for approval)
+- Next heat calculator (published 2026-12-22)
 - Dog due date calculator
 - Guardian home records checklist
 
