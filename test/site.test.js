@@ -79,3 +79,9 @@ test('agent playbooks are committed, not ignored', async () => {
     assert.match(files, /breediq-site-care\/SKILL\.md/);
     assert.match(files, /breediq-marketing\/SKILL\.md/);
 });
+
+test('guardian record sheet stays one plain block of text', () => {
+    const sheet = /<pre id="sheet"[^>]*>([\s\S]*?)<\/pre>/.exec(read('learn/guardian-home-records.html'))[1];
+    assert.doesNotMatch(sheet, /</);
+    assert.match(sheet, /CHECK-INS/);
+});

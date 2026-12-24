@@ -9,8 +9,7 @@ In a guardian home program, a breeding dog lives with a family while the breeder
 
 Copy this sheet into your notes, one for each dog. The sections below explain what goes in it.
 
-<div class="bg-slate-900 border border-slate-800 rounded-lg p-6 my-8 space-y-4">
-<pre id="sheet" class="whitespace-pre-wrap text-sm text-slate-200">GUARDIAN HOME RECORD
+<pre id="sheet" class="bg-slate-900 border border-slate-800 rounded-lg p-6 my-8 whitespace-pre-wrap text-sm text-slate-200">GUARDIAN HOME RECORD
 
 Dog (registered name / call name):
 Date of birth:
@@ -45,7 +44,8 @@ Ownership transfers when:
 CHECK-INS (date, weight, anything new)
 -
 -</pre>
-<button type="button" id="sheet-copy" class="gradient-button text-white font-semibold px-6 py-3 rounded-lg" hidden>Copy the sheet</button>
+
+<div class="my-8"><button type="button" id="sheet-copy" class="gradient-button text-white font-semibold px-6 py-3 rounded-lg" hidden>Copy the sheet</button>
 <p id="sheet-status" role="status" class="text-sm text-slate-400"></p>
 </div>
 
@@ -73,7 +73,7 @@ The free [next heat calculator](/learn/next-heat-calculator) turns her past date
 
 Ask families to message you on the **first day** they notice signs. A late report is the easiest way to miss a breeding window. Here is a text you can send before the window opens:
 
-> Hi! She could come into heat any time between [date] and [date]. Could you check her each day and text me the first day you notice any signs? Even if you're not sure, please tell me that day.
+<blockquote class="bg-slate-900 border border-slate-800 rounded-lg p-6 my-8">Hi! She could come into heat any time between [date] and [date]. Could you check her each day and text me the first day you notice any signs? Even if you're not sure, please tell me that day.</blockquote>
 
 If you breed her, the [due date calculator](/learn/dog-due-date-calculator) shows when to be ready.
 
