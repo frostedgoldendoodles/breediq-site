@@ -42,6 +42,32 @@ test('due date calculator counts across month and leap-year ends', () => {
     assert.deepEqual(iso('2027-12-31', 'ovulation'), ['2028-03-01', '2028-03-03', '2028-03-05']);
 });
 
+test('next heat calculator uses her own gaps, and the published range when there are none', () => {
+    const module = { exports: null };
+    vm.runInNewContext(read('content/learn/next-heat-calculator.widget.js'), { module, Date });
+    const iso = (t) => new Date(t).toISOString().slice(0, 10);
+    const run = (...dates) => module.exports(dates.map((date) => ({ date, litter: false })));
+
+    // The worked example printed in the guide, entered out of order with a repeat.
+    const own = run('2026-10-05', '2025-02-01', '2026-03-20', '2025-08-10', '2025-08-10');
+    assert.deepEqual(Array.from(own.gaps, (g) => g.days), [190, 222, 199]);
+    assert.deepEqual([iso(own.start), iso(own.end), own.average], ['2027-04-13', '2027-05-15', 204]);
+    assert.ok(!own.checkShort && !own.checkLong);
+
+    const one = run('2026-08-31');
+    assert.deepEqual([iso(one.start), iso(one.common[0]), iso(one.common[1]), iso(one.end)],
+        ['2027-01-31', '2027-02-28', '2027-03-31', '2027-08-31']);
+
+    const two = run('2026-01-01', '2026-07-20');
+    assert.equal(iso(two.start), '2027-02-05');
+    assert.equal(two.start, two.end);
+
+    assert.ok(run('2025-01-01', '2025-07-01', '2026-07-01').checkLong);
+    assert.ok(run('2026-01-01', '2026-01-20').checkShort);
+    const litter = module.exports([{ date: '2026-01-01', litter: true }, { date: '2026-08-01', litter: false }]);
+    assert.ok(litter.gaps[0].litter && !litter.afterLitter);
+});
+
 test('vercel.json lists specific functions before the catch-all', () => {
     const keys = Object.keys(JSON.parse(read('vercel.json')).functions);
     assert.equal(keys.indexOf('api/**/*.js'), keys.length - 1);
